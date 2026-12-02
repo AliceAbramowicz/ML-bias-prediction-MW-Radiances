@@ -19,17 +19,17 @@ Subsequently, the forecasts arising from the ML-DA approach are compared with th
 
 ## Table of Contents:
 1. Data preparation
-    1. ODB preparation
-    2. VarBC preparation
-    3. Create full datasets
+   1. Pipeline:
+          1. ODB preparation
+          2. VarBC preparation
+          3. Create full datasets
+   2. Create train/val/test sets
 2. Datasets
 3. Data exploration
-    1. Data distributions
-    2. Data correlations
 4. ML models fitting
    1. Training and evaluating the ML models
    2. Sensitivity analysis
-6. Implementing ML bias correction in an NWP experiment (offline setting)
+5. Implementing ML bias correction in an NWP experiment (offline setting)
 
 ## Practical information: how to run the project
 
@@ -102,6 +102,14 @@ From `big_df_stats_{$EXP}.csv`:
 - Design new features;
 - Scale variables;
 - Create the final training, validating and testing sets.
+
+## Datasets
+
+Find example datasets for DINI and dutch domains in `datasets/`.
+
+## Data exploration
+
+Find scripts to plot params and sensor distributions under `pipeline_datasets/scripts/`.
 
 ## ML models
 

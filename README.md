@@ -27,10 +27,9 @@ Subsequently, the forecasts arising from the ML-DA approach are compared with th
     1. Data distributions
     2. Data correlations
 4. ML models fitting
-    1. Neural Networks (NN)
-    2. Adaptive Boosting (AB)
-    3. extreme gradient boosting (XGB)
-    4. Random Forest (RF)
+   1. Training and evaluating the ML models
+   2. Sensitivity analysis
+6. Implementing ML bias correction in an NWP experiment (offline setting)
 
 ## Practical information: how to run the project
 
@@ -100,16 +99,15 @@ Once you have run this pipeline for both your training and testing sets, you can
 
 From `big_df_stats_{$EXP}.csv`:
 - Fill in the missing values with 0 (i.e., for the covariances of non-existent predictors);
-- Take care of categorical and numerical variables;
+- Create one-hot vectors;
 - Design new features;
 - Scale variables;
-- Create the final X_train, y_train, X_test, y_test (as well as their scaled counterparts).
+- Create the final training, validating and testing sets.
 
 ## ML models
 
-Perform a hyperparameter search for the ML models and evaluate the results.
-
-## Sensitivity analysis
+1. Perform a hyperparameter search for the ML models and evaluate the results.
+2. Sensitivity analysis:
 
 Evaluate the impact of different sensor in the training by removing some sensor from the training set and comparing the results with the models trained with all data.
 
@@ -122,7 +120,7 @@ Make sure that VarBC does not activate to update your ML bias predictions. This 
 <img width="1409" height="89" alt="Variational_J_bias" src="https://github.com/user-attachments/assets/d52ac78a-5600-41f9-a6ae-f1534e7dec14" />
 
 
-In H-A (cycles 43-46-49), you can do so in your NWP experiment namelist `harmonie_namelists.pm` by setting NBG very high for the sensors of interest:
+In H-A (cy43-46-49), you can do so in your NWP experiment namelist `harmonie_namelists.pm` by setting NBG very high for the sensors of interest:
 ```
 varbc=(
  NAMVARBC=>{

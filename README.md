@@ -71,7 +71,7 @@ The pipeline will take care of:
         - analysis departures
         - observation values
 
-        Store your resulting satellite ODB tables in **sat_tables_dir** in csv files for each $yy$mm$dd$cy.
+        Store your resulting satellite ODB tables in csv files for each $yy$mm$dd$cy.
 
 2. VarBC preparation
 
@@ -83,22 +83,21 @@ The pipeline will take care of:
 
     1. `JoinLoopVarbc.py`
 
-        Read the VarBC csv dataset and the CCMA files; 
-        Compute statistics from:
+        Read the VarBC csv dataset and the CCMA files. 
+        In the CCMA files, compute statistics from:
         - first-guess departures 
         - analysis departures
         - bias-corrected first guess
         - observation values
-        in the CCMA files;
         Match the rows from VarBC and CCMA files based on their ['time', 'sat', 'sensor', 'channel'];
         Create `big_df_stats_{$EXP}.csv` and save them in **final_df**.
 
-P.S. files and directories indicated in the above description can be defined in the config and `pipeline_dataset.py`.
+P.S. files and directories can be defined in both the config and `pipeline_dataset.py`.
 
-Once you have run this pipeline for both your training and testing sets, you can create your final X and y sets for training and testing with `create_X_train_test.py`
+Once you have run this pipeline for your different domains, you can create your final training/testing/validating sets with `create_X_train_test.py`
 
 From `big_df_stats_{$EXP}.csv`:
-- Fill in the missing values with 0 (i.e., for the covariances of non-existent predictors);
+- Choose strategy for the missing values (e.g., for the covariances of non-existent predictors if you want to keep them);
 - Create one-hot vectors;
 - Design new features;
 - Scale variables;

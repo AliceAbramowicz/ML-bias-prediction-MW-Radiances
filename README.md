@@ -1,10 +1,10 @@
 # A ML based approach for bias correction of microwave radiances in Regional NWP
 
-## Collaborators: 
+## Collaborators 
 
 Alice Abramowicz, Isabel Monteiro, Kirien Whan, Irene Garcia Marti & Sanne Willems.
 
-## Project description:
+## Project description
 
 HARMONIE-AROME is a regional Numerical Weather Prediction (NWP) model used for short-range weather forecasting in several operational centers across Europe. 
 NWP models rely on data assimilation (DA) which aims to define the most accurate conditions of the current state of the atmosphere. 
@@ -17,7 +17,7 @@ This research explores an alternative way to correct for the biases of microwave
 These ML bias predictions, found offline, are then integrated into HARMONIE-AROME and used in the DA, referred to as ML-DA approach. 
 Subsequently, the forecasts arising from the ML-DA approach are compared with the  forecasts arising from the traditional DA system in HARMONIE-AROME. 
 
-## Table of Contents:
+## Table of Contents
 1. Data preparation
    1. Pipeline:
           1. ODB preparation
@@ -31,7 +31,7 @@ Subsequently, the forecasts arising from the ML-DA approach are compared with th
    2. Sensitivity analysis
 5. Implementing ML bias correction in an NWP experiment (offline setting)
 
-## Practical information: how to run the project
+## Practical information
 
 To run this project, you need access to the observational files:
 

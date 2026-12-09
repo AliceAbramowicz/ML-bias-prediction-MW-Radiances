@@ -28,14 +28,15 @@ n_threads = int(os.environ.get("SLURM_CPUS_PER_TASK", len(os.sched_getaffinity(0
 tf.config.threading.set_intra_op_parallelism_threads(n_threads)
 tf.config.threading.set_inter_op_parallelism_threads(2)
 
-suffix = "_nwpcy43_simple" # if you run several models, save them with different suffix names
+root = "/perm/nld3863/ML-bias-prediction-MW-Radiances/datasets/final_df"
+suffix = "" # if you run several models, save them with different suffix names
 
-X_train = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/X_train_stats_scaled.csv")
-X_val = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/X_val_stats_scaled.csv")
-X_test = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/X_test_stats_scaled.csv")
-y_train = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/y_train_stats_scaled.csv")
-y_val = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/y_val_stats_scaled.csv")
-y_test = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/y_test_stats_scaled.csv")
+X_train = pd.read_csv(f"{root}/X_train_stats_scaled.csv")
+X_val = pd.read_csv(f"{root}/X_val_stats_scaled.csv")
+X_test = pd.read_csv(f"{root}/X_test_stats_scaled.csv")
+y_train = pd.read_csv(f"{root}/y_train_stats_scaled.csv")
+y_val = pd.read_csv(f"{root}/y_val_stats_scaled.csv")
+y_test = pd.read_csv(f"{root}/y_test_stats_scaled.csv")
 
 X_train = X_train.astype(np.float32)
 X_val = X_val.astype(np.float32)
@@ -67,7 +68,7 @@ class NNHyperModel(kt.HyperModel):
                                kernel_initializer=kernel_init,
                                use_bias=not bn1))
         if bn1:
-            model.add(layers.BatchNormalization())  # recenter and rescale the batch
+            model.add(layers.BatchNormalization())
         model.add(layers.Activation("relu"))
 
         if hp.Boolean('dropout1'):

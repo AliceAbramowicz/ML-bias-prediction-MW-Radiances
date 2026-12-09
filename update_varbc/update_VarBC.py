@@ -13,7 +13,7 @@ def usage():
     print("  -d : DATASET file")
     print("  -p : PICKLE file")
     print("  -m : ML model")
-    print("example: \nroot_dir = /perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/VarBC_2021 \ndf: /perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/big_df_stats_2021.csv \npickle_file = /perm/nld3863/ML-bias-prediction-MW-Radiance/ml_models/RF/RF_results.pkl, \nML model: RF")
+    print("example: \nroot_dir = /perm/nld3863/ML-bias-prediction-MW-Radiances/datasets/VarBC_2021 \ndf: /perm/nld3863/ML-bias-prediction-MW-Radiances/datasets/final_df/big_df_stats_2021.csv \npickle_file = /perm/nld3863/ML-bias-prediction-MW-Radiances/ml_models/RF/RF_results.pkl, \nML model: RF")
 
 try:
     opts, args = getopt.getopt(sys.argv[1:], "i:d:p:m:h")

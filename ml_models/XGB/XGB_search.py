@@ -17,14 +17,15 @@ print(f"Using {N_JOBS} threads")
 
 # Load data
 # -----------------------------
-X_train = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/X_train_stats_scaled.csv")
-X_val = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/X_val_stats_scaled.csv")
-X_test = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/X_test_stats_scaled.csv")
-y_train = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/y_train_stats_scaled.csv").values.ravel()
-y_val = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/y_val_stats_scaled.csv").values.ravel()
-y_test = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/y_test_stats_scaled.csv").values.ravel()
+root = "/perm/nld3863/ML-bias-prediction-MW-Radiances/datasets/final_df"
+suffix = "" # if you run several models, save them with different suffix names
 
-suffix = ""
+X_train = pd.read_csv(f"{root}/X_train_stats_scaled.csv")
+X_val = pd.read_csv(f"{root}/X_val_stats_scaled.csv")
+X_test = pd.read_csv(f"{root}/X_test_stats_scaled.csv")
+y_train = pd.read_csv(f"{root}/y_train_stats_scaled.csv").values.ravel()
+y_val = pd.read_csv(f"{root}/y_val_stats_scaled.csv").values.ravel()
+y_test = pd.read_csv(f"{root}/y_test_stats_scaled.csv").values.ravel()
 
 X_train = X_train.astype(np.float32)
 X_val = X_val.astype(np.float32)

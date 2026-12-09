@@ -14,7 +14,7 @@ for yy in 2021; do
 	for dd in $days; do	
 	    for cy in 00 03 06 09 12 15 18 21; do
 		    mkdir -p $output_dir/$yy/$mm/$dd/$cy
-		    cp /perm/nld3863/FINAL_ML_MODELS/update_VARBC/VarBC_2021/$mm/$dd/$cy/VARBC.cycle_$model $output_dir/$yy/$mm/$dd/$cy/VARBC.cycle
+		    cp /perm/nld3863/ML-bias-prediction-MW-Radiances/update_VARBC/VarBC_2021/$mm/$dd/$cy/VARBC.cycle_$model $output_dir/$yy/$mm/$dd/$cy/VARBC.cycle
                 done
     	done
     done

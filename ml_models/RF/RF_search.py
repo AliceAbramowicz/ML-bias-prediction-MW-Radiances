@@ -17,31 +17,35 @@ print(f"Using {N_JOBS} threads")
 
 # Load data
 # -----------------------------
-X_train = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/X_train_stats_scaled.csv")
-X_val = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/X_val_stats_scaled.csv")
-X_test = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/X_test_stats_scaled.csv")
-y_train = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/y_train_stats_scaled.csv").values.ravel()
-y_val = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/y_val_stats_scaled.csv").values.ravel()
-y_test = pd.read_csv("/perm/nld3863/ML-bias-prediction-MW-Radiance/datasets/final_df/y_test_stats_scaled.csv").values.ravel()
+root = "/perm/nld3863/ML-bias-prediction-MW-Radiances/datasets/final_df"
+suffix = "" # if you run several models, save them with different suffix names
+
+X_train = pd.read_csv(f"{root}/X_train_stats_scaled.csv")
+X_val = pd.read_csv(f"{root}/X_val_stats_scaled.csv")
+X_test = pd.read_csv(f"{root}/X_test_stats_scaled.csv")
+y_train = pd.read_csv(f"{root}/y_train_stats_scaled.csv")
+y_val = pd.read_csv(f"{root}/y_val_stats_scaled.csv")
+y_test = pd.read_csv(f"{root}/y_test_stats_scaled.csv")
 
 print(X_train.columns)
 X_train = X_train.astype(np.float32)
 X_val = X_val.astype(np.float32)
 X_test = X_test.astype(np.float32)
 
-suffix = ""
-
 SEARCH_PKL = f"RF_search{suffix}.pkl"     # hyperparameter search outcome
 RESULTS_PKL = f"RF_results{suffix}.pkl"   # final model evaluation
 MODEL_JSON = f"RF_model{suffix}.json"
 MODEL_PKL = f"RF_model{suffix}.pkl"
 
+# -----------------------------
+# hyperparam search
+# -----------------------------
 param_grid = list(ParameterGrid({
     "max_features": [0.4, 0.5, 0.6],
     "min_samples_leaf": [2, 5, 15, 30],
 }))
 
-# Search settings: fewer trees and a subsampled bootstrap to keep it cheap
+# Search settings: few trees and subsampled bootstrap to keep it cheap
 SEARCH_KW = dict(
     n_estimators=100,
     max_samples=0.5,

@@ -50,7 +50,7 @@ def build_agg_spec():
         # spec[f"q80_{col}"] = (col, lambda s: s.quantile(0.8))
         # spec[f"q90_{col}"] = (col, lambda s: s.quantile(0.9))
         spec[f"q95_{col}"] = (col, lambda s: s.quantile(0.95))
-        spec[f"q99_{col}"] = (col, lambda s: s.quantile(0.01))
+        spec[f"q99_{col}"] = (col, lambda s: s.quantile(0.99))
     return spec
 
 AGG_SPEC = build_agg_spec()

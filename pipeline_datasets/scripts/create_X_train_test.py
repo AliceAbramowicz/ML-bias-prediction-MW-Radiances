@@ -165,6 +165,16 @@ def main():
     df_train = add_cycle_features(df_train)
     df_test = add_cycle_features(df_test)
 
+########### remove statistics features we don't want if some remain ###########
+    suffixes = ("an_depar", "biascorr_fg")
+    cols_to_drop = [col for col in df_train.columns.union(df_test.columns) if col.endswith(suffixes)]
+    df_train = df_train.drop(columns=cols_to_drop, errors="ignore")
+    df_test = df_test.drop(columns=cols_to_drop, errors="ignore")
+
+########### remove some sensor ###########
+    # df_train = df_train[df_train["sensor"] != 19]
+    # df_test = df_test[df_test["sensor"] != 19]
+
 ########### split train into val and train ###########
  
     df_train = df_train.sort_values("time")
@@ -226,9 +236,9 @@ def main():
     assert not X_test.isna().any().any(), "NaN remains in X_test"
     assert len(X_train) == len(y_train) and len(X_val) == len(y_val) and len(X_test) == len(y_test), "X and y row counts disagree"
 
-    # # X_train.to_csv(f"{args.outdir}/X_train_stats.csv", index=False)
-    # # X_val.to_csv(f"{args.outdir}/X_val_stats.csv", index=False)
-    # # X_test.to_csv(f"{args.outdir}/X_test_stats.csv", index=False)
+    X_train.to_csv(f"{args.outdir}/X_train_stats.csv", index=False)
+    X_val.to_csv(f"{args.outdir}/X_val_stats.csv", index=False)
+    X_test.to_csv(f"{args.outdir}/X_test_stats.csv", index=False)
     y_train.to_csv(f"{args.outdir}/y_train_stats.csv", index=False)
     y_val.to_csv(f"{args.outdir}/y_val_stats.csv", index=False)
     y_test.to_csv(f"{args.outdir}/y_test_stats.csv", index=False)

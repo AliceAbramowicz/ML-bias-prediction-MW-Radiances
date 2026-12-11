@@ -23,16 +23,13 @@ def require_env(name):
     return value
 
 # Column layout of merged_ODB_*.csv in order
-COLUMNS = ["date", "time", "lat", "lon", "sat", "sensor", "channel", "fg_depar", "an_depar", "biascorr_fg", "biascorr", "obs", "zenith", "azimuth"]
+COLUMNS = ["date", "time", "lat", "lon", "sat", "sensor", "channel", "fg_depar", "obs"]
 # alternative layout depending on what was selected in odb request: ML-bias-prediction-MW-Radiances/pipeline_datasets/scripts/WriteODBreq_sat.sh:
-COLUMNS_96 = ["date", "time", "lat", "lon", "sat", "sensor", "channel",
-                   "fg_depar", "an_depar", "biascorr_fg", "obs"]
-COLUMNS_99 = ["date", "time", "lat", "lon", "sat", "sensor", "channel",
-                   "fg_depar", "an_depar", "biascorr_fg", "biascorr", "obs",
-                   "zenith", "azimuth"]
+COLUMNS_96 = ["date", "time", "lat", "lon", "sat", "sensor", "channel", "fg_depar", "an_depar", "biascorr_fg", "obs"]
+COLUMNS_99 = ["date", "time", "lat", "lon", "sat", "sensor", "channel", "fg_depar", "an_depar", "biascorr_fg", "biascorr", "obs", "zenith", "azimuth"]
 
 GROUP_KEYS = ["time", "sat", "sensor", "channel"]
-STAT_COLS = ["fg_depar", "obs", "an_depar", "biascorr_fg"]
+STAT_COLS = ["fg_depar", "obs"] #"an_depar", "biascorr_fg"
 MERGE_KEYS = ["time", "sat", "sensor", "channel", "ndata", "npred", "pred_id"]
 
 def build_agg_spec():
@@ -95,18 +92,19 @@ def main():
             continue
 
         n_cols = len(ccma_df.columns)
+        print(f'ccma_df ({n_cols})')
         if n_cols == len(COLUMNS):
-            COLUMNS = COLUMNS
+            columns = COLUMNS
         elif n_cols == len(COLUMNS_96):
-            COLUMNS = COLUMNS_96
+            columns = COLUMNS_96
         elif n_cols == len(COLUMNS_99):
-            COLUMNS = COLUMNS_99
+            columns = COLUMNS_99
         else:
-            print(f"Skipping {filename}: expected {len(COLUMNS_96)} or {len(COLUMNS_99)} columns, got {n_cols}")
+            print(f"Skipping {filename}: expected {len(COLUMNS)}, {len(COLUMNS_96)} or {len(COLUMNS_99)} columns, got {n_cols}")
             n_skipped += 1
             continue
 
-        ccma_df.columns = COLUMNS
+        ccma_df.columns = columns
         ccma_df["time"] = time
 
         stats = ccma_df.groupby(GROUP_KEYS, as_index=False).agg(**AGG_SPEC)
